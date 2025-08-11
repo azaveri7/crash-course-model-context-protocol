@@ -1,0 +1,115 @@
+==================================
+Course link
+==================================
+
+MCP Crash Course: Complete Model Context Protocol in a Day
+
+Eden Marco
+
+
+==================================
+links:
+==================================
+
+1. MCP documentation
+
+https://modelcontextprotocol.io/introduction
+
+2. Cursor MCP documentation
+
+https://docs.cursor.com/context/mcp
+
+3. MCP GitHub repo
+
+https://github.com/modelcontextprotocol/quickstart-resources
+
+4. Course GitHub repo
+
+https://github.com/emarco177/mcp-crash-course
+
+==================================
+When you ask a question:
+==================================
+
+The client sends your question to Claude.
+
+Claude analyzes the available tools and decides which one(s) to use.
+
+The client executes the chosen tool(s) through the MCP server.
+
+The results are sent back to Claude.
+
+Claude formulates a natural language response.
+
+The response is displayed to you!
+
+
+=======================================
+Architecture overview:
+=======================================
+https://modelcontextprotocol.io/docs/learn/architecture
+
+=======================================
+MCP transports overview:
+=======================================
+
+https://modelcontextprotocol.io/specification/2025-06-18/basic/transports
+
+=======================================
+FastMCP overview:
+=======================================
+
+https://gofastmcp.com/servers/server#running-the-server
+
+=======================================
+MCP inspector
+=======================================
+
+https://modelcontextprotocol.io/legacy/tools/inspector
+
+https://github.com/modelcontextprotocol/inspector
+
+=======================================
+LLM.txt
+=======================================
+
+https://langchain-ai.github.io/langgraph/llms-txt-overview/
+
+=======================================
+MCPDoc
+=======================================
+https://github.com/langchain-ai/mcpdoc
+
+=======================================
+Running it with Docker
+=======================================
+
+https://www.docker.com/blog/the-model-context-protocol-simplifying-building-ai-apps-with-anthropic-claude-desktop-and-docker/
+
+{
+  "mcpServers": {
+    "langgraph-docs-mcp": {
+      "command": "/Library/Frameworks/Python.framework/Versions/3.12/bin/uvx",
+      "args": [
+        "--from",
+        "/Users/edenmarco/GithubProjects/mcp-servers/mcpdoc ",
+        "mcpdoc",
+        "--urls",
+        "LangGraph:https://langchain-ai.github.io/langgraph/llms.txt",
+        "--transport",
+        "stdio",
+        "--port",
+        "8081",
+        "--host",
+        "localhost"
+      ]
+    },
+    "docker-shell":
+    {"command": "docker",
+     "args": ["run", "-i",  "--rm", "--init", "-e", "DOCKER_CONTAINER=true", "shellserver-app"]}
+  }
+
+}
+
+"-e", "DOCKER_CONTAINER=true" is supposed to be added to let it know it is running inside
+Docker container

@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "aws-athena-mcp": {
+      "command": "uvx",
+      "args": [
+        "aws-athena-mcp"
+      ],
+      "env": {
+        "ATHENA_S3_OUTPUT_LOCATION": "s3://<bucket-name>/",
+        "AWS_REGION": "<aws-region>",
+        "ATHENA_WORKGROUP": "<athena-workgroup-name>",
+        "ATHENA_TIMEOUT_SECONDS": "60"
+      }
+    },
+    "weather": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/Users/anandzaveri/repos/courses/model-context-protocol/mcp-servers/code/weather",
+        "run",
+        "weather.py"
+      ]
+    }
+  }
+}
